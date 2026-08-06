@@ -247,15 +247,19 @@ with open(LOG, "r", encoding="utf-8", errors="replace") as log:
 
         failure_match = FAILURE.match(message)
         if failure_match:
-            event = emit_failure(parts, inbound, failure_match["address"], failure_match["error"])
-            event["log"]["original"] = original
-            pending.append(event)
+            # Public Internet scanners and broken TLS probes produce a high
+            # volume of unauthenticated failures. They have no user or
+            # destination site dimension, so keep them in sing-box/container
+            # logs but do not send them to the proxy access Elasticsearch
+            # stream.
             states.pop(parts["id"], None)
             continue
 
         fallback_match = FALLBACK.match(message)
         if fallback_match and state.get("source"):
-            pending.append(emit_fallback(parts, inbound, state["source"], fallback_match["target"]))
+            # Trojan fallback is useful for camouflage, but as access telemetry
+            # it is unauthenticated noise: no user and no destination domain.
+            # Do not index it into proxy-access-v3.
             states.pop(parts["id"], None)
             continue
 
