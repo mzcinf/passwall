@@ -99,7 +99,7 @@ services:
       driver: local
 
   sing-box:
-    image: ghcr.io/sagernet/sing-box@sha256:c8b67944345dc84a226b648a71f854818606eae0813c4e6a452f192ef821b5b8
+    image: ghcr.io/sagernet/sing-box@sha256:50b11435f399d25940b5e78abd313a0b6b5a53a7e2ad0394180c8bdef1fa742f
     restart: always
     depends_on:
       setup:
@@ -162,7 +162,7 @@ services:
       ES_SSL_VERIFY: ${ES_SSL_VERIFY:-false}
       HOSTNAME: ${HOSTNAME}
       OBSERVER_HOSTNAME: ${HOSTNAME}
-      SING_BOX_VERSION: 1.13.14
+      SING_BOX_VERSION: 1.14.9
       MAX_LOG_BYTES: "104857600"
       STATE_TTL_SECONDS: "300"
     volumes:
