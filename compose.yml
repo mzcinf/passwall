@@ -109,7 +109,7 @@ services:
       caddy:
         condition: service_healthy
     entrypoint: ["/bin/sh", "-c"]
-    command: ["sing-box --disable-color run -c /conf/config.json 2>&1 | tee -a /var/log/sing-box/server.log"]
+    command: ["exec sing-box --disable-color run -c /conf/config.json >>/var/log/sing-box/server.log 2>&1"]
     environment:
       TZ: Asia/Shanghai
     ports:
